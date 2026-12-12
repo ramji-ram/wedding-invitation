@@ -25,14 +25,20 @@ var WEDDING = {
   },
   showBrideFirst: false,          // true = "Meera & Arjun", false = "Arjun & Meera"
 
+  /* ---------- "You Are Invited" section ---------- */
+  families: {
+    groomSide: "Ravi & Lakshmi",                     // shown as "RAVI & LAKSHMI  FAMILY"
+    brideSide: "Suresh & Anitha"
+  },
+  inviteLine: "As two families become one,",
+  inviteText: "joyfully invite you and your family to celebrate this beautiful new beginning. Come shower your love and blessings, share in the laughter, and be part of the moments we will cherish forever.",
   hashtag: "#ArjunWedsMeera",
-  welcomeLine: "Together with our families",
-  inviteText: "We joyfully invite you to celebrate our wedding and bless us as we begin our new life together.",
 
-  /* ---------- Main date (used by the countdown) ---------- */
+  /* ---------- Main date (used by the countdown + scratch heart) ---------- */
   timezone: "+05:30",                    // India = +05:30, UK winter = +00:00
   weddingDate: "2027-02-14",
   weddingTime: "09:00",
+  countdownTitle: "Until the Muhurtham",
   city: "Chennai",
 
   /* ---------- Photos ---------- */
@@ -57,7 +63,7 @@ var WEDDING = {
   /* ---------- Events (add or remove blocks) ---------- */
   events: [
     {
-      icon: "🌸",
+      icon: "❀",                         // any single symbol, shown in gold: ❀ ☀ ✦ ♥ ☾
       title: "Reception",
       date: "2027-02-13",
       start: "18:30",
@@ -68,7 +74,7 @@ var WEDDING = {
       dressCode: "Pastels"
     },
     {
-      icon: "🔥",
+      icon: "☀",
       title: "Muhurtham",
       date: "2027-02-14",
       start: "09:00",
@@ -98,12 +104,14 @@ var WEDDING = {
 
   /* ---------- Colours ---------- */
   colors: {
-    primary: "#1f4e46",                  // main colour (emerald)
-    primaryDark: "#143530",
-    accent: "#c8a24a",                   // gold
-    background: "#fbf7f0",               // ivory
-    soft: "#f1e9dc",                     // light section background
-    text: "#2f2a26"
+    primary: "#8a4448",                  // maroon - titles, buttons
+    primaryDark: "#5c2e31",              // deep maroon - footer, overlays
+    accent: "#c19a3f",                   // gold - labels, seal, lines
+    accentLight: "#e6c987",              // light gold - countdown numbers
+    background: "#fdf8f2",               // ivory page background
+    soft: "#f9ece3",                     // blush section background
+    cover: "#f1d3d6",                    // pink behind the envelope
+    text: "#432c28"                      // body text
   },
 
   footerNote: "With love, the Kumar & Krishnan families"

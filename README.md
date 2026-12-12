@@ -33,10 +33,12 @@ You only need to touch **config.js**, the **images** folder, and (once) the top 
 - Full-photo first screen with the couple's initials, names in script and the date
 - "You Are Invited" section with both families' names
 - Maroon countdown band with a gold heart guests scratch with a finger to reveal the date
-- The Couple and Our Story timeline
+- Gold "NR" monogram crest (set in config.js) on the cover, the letter, the seal, the first screen and the footer
+- The Couple, and an Our Story timeline you can grow, shrink or hide (story: [] in config.js)
 - Events cards (icon, name, date, time) with one **Add to calendar** button each
-- Venue section with the hall's name, address, a short note and an **Open in Google Maps** button
-- Photo gallery with a full-screen viewer you can swipe on a phone
+- Venue section with the hall's name, address, a short note, an **Open in Google Maps** button and soft layered hills
+- Photo gallery that shows however many photos you list in config.js (missing files are skipped)
+- Full-screen photo viewer you can swipe on a phone
 - Wishes wall and DJ song requests, both saved to your own Google Sheet
 - Call and WhatsApp buttons for family contacts, and a Share button (uses the phone's share menu)
 - Colours: maroon, gold, ivory and blush (all changeable in config.js)

@@ -48,18 +48,38 @@ a { color: inherit; }
 }
 .title.light { color: var(--accent-light); }
 
-/* Initials with thin gold lines on each side */
-.monogram {
-  font: 400 34px "Great Vibes", cursive;
-  color: var(--accent);
+/* Monogram crest: two letters (config.monogram) inside a fine double ring,
+   with thin lines either side. Change font-size to make it bigger or smaller. */
+.crest {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 6px 0;
+  width: 1.9em;
+  height: 1.9em;
+  margin: 8px auto;
+  font: 400 28px "Great Vibes", cursive;
+  line-height: 1;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 50%;
 }
-.monogram::before, .monogram::after { content: ""; width: 34px; height: 1px; background: currentColor; opacity: .6; }
-.monogram.light { color: var(--accent-light); }
+.crest::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -.8em;
+  right: -.8em;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor 0 22%, transparent 22% 78%, currentColor 78%);
+  opacity: .55;
+}
+.crest::after { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; border-radius: 50%; opacity: .35; }
+[data-crest] .l1 { transform: translate(.14em, -.1em); }
+[data-crest] .l2 { transform: translate(-.14em, .14em); font-size: .92em; }
+.crest.light { color: var(--accent-light); }
+.card-crest { font-size: 18px; margin: 0 auto 6px; }
+.footer-crest { font-size: 44px; color: var(--accent-light); margin: 0 auto 12px; }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -116,7 +136,7 @@ a { color: inherit; }
 .cover-names em { display: block; font: italic 400 18px "Cormorant Garamond", serif; color: var(--accent); }
 
 /* hide the text above the envelope once it opens */
-.cover.opening .kicker, .cover.opening .monogram,
+.cover.opening .kicker, .cover.opening .cover-inner > .crest,
 .cover.opening .cover-names, .cover.opening .flourish { opacity: 0; transition: opacity .5s; }
 
 .envelope {
@@ -168,7 +188,6 @@ a { color: inherit; }
   transition: transform 1s ease .7s;
 }
 .envelope.open .env-card { transform: translateY(-62%); }
-.card-mono { font: 400 26px "Great Vibes", cursive; color: var(--accent); }
 .card-names { font: 400 26px "Great Vibes", cursive; color: var(--primary); line-height: 1.2; }
 .card-date { font: 400 9px "Jost", sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--text); margin-top: 4px; }
 
@@ -194,7 +213,7 @@ a { color: inherit; }
   transition: transform .5s ease, opacity .5s ease;
   animation: seal-glow 2.4s ease-in-out infinite;
 }
-.seal span { display: block; transform: translateY(2px); }
+.seal-mono { display: flex; align-items: center; justify-content: center; font-size: 25px; }
 .envelope.open .seal { transform: translate(-50%, -50%) scale(.2) rotate(-25deg); opacity: 0; animation: none; }
 @keyframes seal-glow {
   0%, 100% { filter: brightness(1); }
@@ -349,11 +368,18 @@ a { color: inherit; }
 .venue-name { font: 500 24px "Cormorant Garamond", serif; color: var(--primary); margin-bottom: 10px; }
 .venue-address span { display: block; font: 400 17px/1.7 "Cormorant Garamond", serif; }
 .venue-note { font: italic 400 16px/1.6 "Cormorant Garamond", serif; max-width: 400px; margin: 14px auto 24px; opacity: .85; }
+.venue { padding-bottom: 0; }
+/* layered hills at the bottom of the venue section */
+.venue > .valley { display: block; width: calc(100% + 44px); max-width: none; height: 110px; margin: 50px -22px 0; }
+.valley .v1 { fill: #e6e8da; }
+.valley .v2 { fill: #d4d8c3; }
+.valley .v3 { fill: var(--soft); }
 
 /* ---------- Gallery + photo viewer ---------- */
-.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 26px; }
-.gallery img, .gallery .no-photo {
-  width: 100%;
+/* photos wrap in centred rows, so any number of photos looks right */
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 26px; }
+.gallery img {
+  width: calc(50% - 6px);
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: 12px;
@@ -439,7 +465,7 @@ a { color: inherit; }
 /* ---------- Bigger screens ---------- */
 @media (min-width: 720px) {
   .couple { grid-template-columns: 1fr auto 1fr; }
-  .gallery { grid-template-columns: repeat(3, 1fr); }
+  .gallery img { width: calc(33.333% - 8px); }
   .row-form { grid-template-columns: 1fr 1fr auto; max-width: 680px; }
   .row-form .status { grid-column: 1 / -1; }
   .countdown div { width: 80px; }

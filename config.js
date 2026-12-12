@@ -108,10 +108,6 @@ var WEDDING = {
 
   /* ---------- Extra links ---------- */
   albumLink: "",                         // Google Photos shared album where guests can add photos
-  contacts: [
-    { name: "Ravi (Groom's side)",   phone: "+919800000001" },
-    { name: "Suresh (Bride's side)", phone: "+919800000002" }
-  ],
 
   /* ---------- Colours ---------- */
   colors: {

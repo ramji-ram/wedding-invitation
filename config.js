@@ -105,7 +105,7 @@ var WEDDING = {
   },
 
   /* ---------- Guest messages (optional, see README step 5) ---------- */
-  backendUrl: "",                        // Google Apps Script web app URL. Empty = forms show "coming soon"
+  backendUrl: "https://script.google.com/macros/s/AKfycbwBHAsPygrmqJBPeveqv3theYrXwiSYJg7HliR7nGvIEDxoqot5d74O78T5aYV3p_9R/exec",                        // Google Apps Script web app URL. Empty = forms show "coming soon"
 
   /* ---------- Extra links ---------- */
   albumLink: "",                         // Google Photos shared album where guests can add photos

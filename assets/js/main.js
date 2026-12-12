@@ -85,9 +85,15 @@ document.querySelectorAll("[data-fill]").forEach((el) => {
 });
 document.title = fillText.names + " - Wedding Invitation";
 
-// Gold monogram crest: the two letters from config.monogram, slightly overlapped
+// Gold monogram crest: your artwork (config.monogramImage), or the two letters from config.monogram
 document.querySelectorAll("[data-crest]").forEach((el) => {
-  el.append(make("span", "l1", C.monogram[0]), make("span", "l2", C.monogram[1]));
+  if (C.monogramImage) {
+    const art = make("span", "mono-art");
+    art.style.webkitMaskImage = art.style.maskImage = "url('" + C.monogramImage + "')";
+    el.append(art);
+  } else {
+    el.append(make("span", "l1", C.monogram[0]), make("span", "l2", C.monogram[1]));
+  }
 });
 
 // Hero photo: only used if the file really exists

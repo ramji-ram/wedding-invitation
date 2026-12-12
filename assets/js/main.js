@@ -107,73 +107,44 @@ C.story.forEach((s) => {
   $("#timeline").append(item);
 });
 
-/* ---------- 4. Events with calendar + map buttons ---------- */
+/* ---------- 4. Events (one "Add to calendar" button each) ---------- */
+const venueText = C.venue.name + ", " + C.venue.address.join(" ");
+
 function googleCalendarLink(ev) {
+  const start = toDate(ev.date, ev.start);
+  const end = ev.end ? toDate(ev.date, ev.end) : new Date(start.getTime() + 3 * 3600000);   // no end time = 3 hours
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: ev.title + " - " + fillText.names,
-    dates: calStamp(toDate(ev.date, ev.start)) + "/" + calStamp(toDate(ev.date, ev.end)),
-    location: ev.venue + ", " + ev.address
+    dates: calStamp(start) + "/" + calStamp(end),
+    location: venueText
   });
   return "https://calendar.google.com/calendar/render?" + params.toString();
 }
 
-function downloadIcs(ev) {                          // works with iPhone / Outlook calendars
-  const lines = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//wedding//invite//EN", "BEGIN:VEVENT",
-    "UID:" + ev.date + ev.start + "@wedding",
-    "DTSTAMP:" + calStamp(new Date()),
-    "DTSTART:" + calStamp(toDate(ev.date, ev.start)),
-    "DTEND:" + calStamp(toDate(ev.date, ev.end)),
-    "SUMMARY:" + ev.title + " - " + fillText.names,
-    "LOCATION:" + (ev.venue + ", " + ev.address).replace(/,/g, "\\,"),
-    "END:VEVENT", "END:VCALENDAR"
-  ];
-  const file = new Blob([lines.join("\r\n")], { type: "text/calendar" });
-  const link = make("a");
-  link.href = URL.createObjectURL(file);
-  link.download = ev.title + ".ics";
-  link.click();
-}
-
-function mapLink(ev) {
-  return ev.mapLink || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ev.venue + ", " + ev.address);
-}
-
-const now = Date.now();
-let nextMarked = false;
 C.events.forEach((ev) => {
   const card = make("div", "card event");
-  const start = toDate(ev.date, ev.start).getTime();
-  const end = toDate(ev.date, ev.end).getTime();
-
-  if (now >= start && now <= end) card.append(make("span", "badge", "Happening now"));
-  else if (now < start && !nextMarked) { card.append(make("span", "badge", "Up next")); nextMarked = true; }
-
+  const time = ev.end ? niceTime(ev.start) + " - " + niceTime(ev.end) : niceTime(ev.start) + " onwards";
+  const button = make("a", "btn btn-small btn-outline", "Add to calendar");
+  button.href = googleCalendarLink(ev);
+  button.target = "_blank";
   card.append(
     make("div", "icon", ev.icon),
     make("h3", "", ev.title),
-    make("p", "when", niceDate(ev.date)),
-    make("p", "when", niceTime(ev.start) + " - " + niceTime(ev.end)),
-    make("p", "where", ev.venue + ", " + ev.address)
+    make("p", "date", niceDate(ev.date)),
+    make("p", "time", time),
+    button
   );
-  if (ev.dressCode) card.append(make("p", "dress", "Dress code: " + ev.dressCode));
-
-  const actions = make("div", "actions");
-  const gcal = make("a", "btn btn-small btn-outline", "Google Calendar");
-  gcal.href = googleCalendarLink(ev);
-  gcal.target = "_blank";
-  const ics = make("button", "btn btn-small btn-outline", "Apple / Outlook");
-  ics.type = "button";
-  ics.onclick = () => downloadIcs(ev);
-  const map = make("a", "btn btn-small btn-outline", "Directions");
-  map.href = mapLink(ev);
-  map.target = "_blank";
-  actions.append(gcal, ics, map);
-  card.append(actions);
-
   $("#event-list").append(card);
 });
+
+/* ---------- 4b. Venue ---------- */
+$("#venue-tagline").textContent = C.venue.tagline;
+$("#venue-name").textContent = C.venue.name;
+C.venue.address.forEach((line) => $("#venue-address").append(make("span", "", line)));
+$("#venue-note").textContent = C.venue.note;
+$("#venue-map").href = C.venue.mapLink ||
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(venueText);
 
 /* ---------- 5. Countdown ---------- */
 const target = toDate(C.weddingDate, C.weddingTime).getTime();

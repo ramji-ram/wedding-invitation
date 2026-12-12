@@ -33,7 +33,7 @@ You only need to touch **config.js**, the **images** folder, and (once) the top 
 - Full-photo first screen with the couple's initials, names in script and the date
 - "You Are Invited" section with both families' names
 - Maroon countdown band with a gold heart guests scratch with a finger to reveal the date
-- Gold "NR" monogram crest (set in config.js) on the cover, the letter, the seal, the first screen and the footer
+- Gold monogram crest from your own artwork (images/monogram.svg, set in config.js) on the cover, the letter, the seal, the first screen and the footer
 - The Couple, and an Our Story timeline you can grow, shrink or hide (story: [] in config.js)
 - Events cards (icon, name, date, time) with one **Add to calendar** button each
 - Venue section with the hall's name, address, a short note, an **Open in Google Maps** button and soft layered hills

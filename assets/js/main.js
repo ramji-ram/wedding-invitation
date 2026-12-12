@@ -85,6 +85,18 @@ document.querySelectorAll("[data-fill]").forEach((el) => {
 });
 document.title = fillText.names + " - Wedding Invitation";
 
+// Names in script: draw each capital letter in Parisienne so letters like "N" read as capitals
+document.querySelectorAll("[data-fill='names'], [data-fill='firstName'], [data-fill='secondName']").forEach((el) => {
+  if (!el.closest(".script, .card-names")) return;      // only the script (handwriting) names
+  const words = el.textContent.split(" ");
+  el.textContent = "";
+  words.forEach((w, i) => {
+    if (i) el.append(" ");
+    if (/^[A-Z]/.test(w)) el.append(make("span", "cap", w[0]), w.slice(1));
+    else el.append(w);
+  });
+});
+
 // Gold monogram crest: your artwork (config.monogramImage), or the two letters from config.monogram
 document.querySelectorAll("[data-crest]").forEach((el) => {
   if (C.monogramImage) {

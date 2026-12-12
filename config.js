@@ -63,28 +63,33 @@ var WEDDING = {
   /* ---------- Events (add or remove blocks) ---------- */
   events: [
     {
-      icon: "❀",                         // any single symbol, shown in gold: ❀ ☀ ✦ ♥ ☾
+      icon: "✦",                         // any single symbol, shown in gold: ✦ ☀ ❀ ♥ ☾
       title: "Reception",
       date: "2027-02-13",
       start: "18:30",
-      end: "22:00",
-      venue: "Sri Lakshmi Mahal",
-      address: "12 Temple Road, T. Nagar, Chennai 600017",
-      mapLink: "",                       // paste a Google Maps share link, or leave "" to search the address
-      dressCode: "Pastels"
+      end: ""                            // leave "" to show "6:30 PM onwards"
     },
     {
       icon: "☀",
       title: "Muhurtham",
       date: "2027-02-14",
       start: "09:00",
-      end: "10:30",
-      venue: "Sri Lakshmi Mahal",
-      address: "12 Temple Road, T. Nagar, Chennai 600017",
-      mapLink: "",
-      dressCode: "Traditional"
+      end: "10:30"
     }
   ],
+
+  /* ---------- Venue ---------- */
+  venue: {
+    tagline: "T. Nagar · Chennai",       // small line under "The Venue"
+    name: "Sri Lakshmi Mahal",
+    address: [                           // one line per entry
+      "12 Temple Road,",
+      "T. Nagar, Chennai,",
+      "Tamil Nadu 600017"
+    ],
+    note: "A short walk from Pondy Bazaar, with parking inside the hall.",
+    mapLink: ""                          // paste a Google Maps share link, or leave "" to search by name + address
+  },
 
   /* ---------- Music (pick one, leave the other "") ---------- */
   music: {

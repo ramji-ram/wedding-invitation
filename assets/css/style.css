@@ -384,8 +384,6 @@ a { color: inherit; }
   color: var(--text);
 }
 .form input:focus, .form textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
-.choice { display: grid; gap: 6px; font-size: 15px; }
-.choice input { accent-color: var(--primary); }
 .status { font-size: 14px; text-align: center; min-height: 1em; color: var(--primary); }
 
 /* ---------- Wishes + songs ---------- */

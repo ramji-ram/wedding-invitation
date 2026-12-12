@@ -40,7 +40,6 @@ You only need to touch **config.js**, the **images** folder, and (once) the top 
 - Photo gallery that shows however many photos you list in config.js (missing files are skipped)
 - Full-screen photo viewer you can swipe on a phone
 - Wishes wall and DJ song requests, both saved to your own Google Sheet
-- Call and WhatsApp buttons for family contacts, and a Share button (uses the phone's share menu)
 - Colours: maroon, gold, ivory and blush (all changeable in config.js)
 - Respects phones set to "reduce motion"
 

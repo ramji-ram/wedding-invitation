@@ -12,15 +12,15 @@ var WEDDING = {
 
   /* ---------- The couple ---------- */
   groom: {
-    name: "Arjun",                                   // short name used in titles
-    fullName: "Arjun Kumar",
-    parents: "Son of Mr. Ravi Kumar & Mrs. Lakshmi Ravi",
+    name: "Ramji",                                   // short name used in titles
+    fullName: "Ramji",
+    parents: "Son of Mr. Gurumoorthy & Mrs. Sumathi",
     photo: "images/groom.jpg"
   },
   bride: {
-    name: "Meera",
-    fullName: "Meera Krishnan",
-    parents: "Daughter of Mr. Suresh Krishnan & Mrs. Anitha Suresh",
+    name: "Nandhini",
+    fullName: "Nandhini",
+    parents: "Daughter of Mr. Mukundan & Mrs. Geetha",
     photo: "images/bride.jpg"
   },
   showBrideFirst: false,          // true = "Meera & Arjun", false = "Arjun & Meera"
@@ -29,12 +29,12 @@ var WEDDING = {
 
   /* ---------- "You Are Invited" section ---------- */
   families: {
-    groomSide: "Ravi & Lakshmi",                     // shown as "RAVI & LAKSHMI  FAMILY"
-    brideSide: "Suresh & Anitha"
+    groomSide: "Gurumoorthy & Sumathi",                     // shown as "RAVI & LAKSHMI  FAMILY"
+    brideSide: "Mukundan & Geetha"
   },
   inviteLine: "As two families become one,",
   inviteText: "joyfully invite you and your family to celebrate this beautiful new beginning. Come shower your love and blessings, share in the laughter, and be part of the moments we will cherish forever.",
-  hashtag: "#ArjunWedsMeera",
+  hashtag: "#RamWedsNandhu",
 
   /* ---------- Main date (used by the countdown + scratch heart) ---------- */
   timezone: "+05:30",                    // India = +05:30, UK winter = +00:00
@@ -62,8 +62,8 @@ var WEDDING = {
      Remove a year: delete its line.
      Hide the whole section: change it to   story: [],   */
   story: [
-    { year: "2019", title: "First hello",  text: "We met at a friend's birthday and talked until the cake was gone." },
-    { year: "2023", title: "The question", text: "A sunset at the beach, a ring, and a very happy yes." },
+    { year: "2016", title: "First hello",  text: "Met at school, with no idea we'd just found our forever" },
+    { year: "2026", title: "Engaged", text: "Best friends by heart, fiancés by sunset." },
     { year: "2027", title: "Forever",      text: "Now we want you there as we make it official." }
   ],
 
@@ -72,30 +72,30 @@ var WEDDING = {
     {
       icon: "✦",                         // any single symbol, shown in gold: ✦ ☀ ❀ ♥ ☾
       title: "Reception",
-      date: "2027-02-13",
-      start: "18:30",
+      date: "2027-03-10",
+      start: "17:00",
       end: ""                            // leave "" to show "6:30 PM onwards"
     },
     {
       icon: "☀",
       title: "Muhurtham",
-      date: "2027-02-14",
-      start: "09:00",
-      end: "10:30"
+      date: "2027-03-11",
+      start: "06:00",
+      end: "07:30"
     }
   ],
 
   /* ---------- Venue ---------- */
   venue: {
-    tagline: "T. Nagar · Chennai",       // small line under "The Venue"
-    name: "Sri Lakshmi Mahal",
+    tagline: "Korattur · Chennai",       // small line under "The Venue"
+    name: "Kiran Palace",
     address: [                           // one line per entry
-      "12 Temple Road,",
-      "T. Nagar, Chennai,",
-      "Tamil Nadu 600017"
+      "TNHB Colony,",
+      "Korattur, Chennai,",
+      "Tamil Nadu 600050"
     ],
-    note: "A short walk from Pondy Bazaar, with parking inside the hall.",
-    mapLink: ""                          // paste a Google Maps share link, or leave "" to search by name + address
+    note: "Nearby T.3. Korattur Police Station.",
+    mapLink: "https://maps.app.goo.gl/R6vbCi9Loqde1VZQA"                          // paste a Google Maps share link, or leave "" to search by name + address
   },
 
   /* ---------- Music (pick one, leave the other "") ---------- */

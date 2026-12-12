@@ -24,7 +24,8 @@ var WEDDING = {
     photo: "images/bride.jpg"
   },
   showBrideFirst: false,          // true = "Meera & Arjun", false = "Arjun & Meera"
-  monogram: "NR",                 // two letters in the gold crest (cover, letter, seal, first screen, footer)
+  monogram: "NR",                 // two letters for the gold crest, used only if monogramImage is ""
+  monogramImage: "images/monogram.svg",   // your monogram artwork, shown in gold on the cover, letter, seal, first screen and footer
 
   /* ---------- "You Are Invited" section ---------- */
   families: {

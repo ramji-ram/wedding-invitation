@@ -49,9 +49,9 @@ var WEDDING = {
   // Gallery: list as many photos as you like - the layout adjusts to the number.
   // Add a photo: upload it to images/gallery and add its line here. Remove: delete the line.
   gallery: [
-    "images/gallery/photo1.jpg",
-    "images/gallery/photo2.jpg",
-    "images/gallery/photo3.jpg",
+    "images/gallery/DEV04461.JPG",
+    "images/gallery/r_ring.JPG",
+    "images/gallery/n_ring.JPG",
     "images/gallery/photo4.jpg",
     "images/gallery/photo5.jpg",
     "images/gallery/photo6.jpg"

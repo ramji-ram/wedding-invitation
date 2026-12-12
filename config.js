@@ -100,7 +100,7 @@ var WEDDING = {
 
   /* ---------- Music (pick one, leave the other "") ---------- */
   music: {
-    file: "music/anbil_avan_instrumental",                            // e.g. "music/song.mp3" (upload the mp3 into the "music" folder)
+    file: "music/anbil_avan_instrumental.mp3",                            // e.g. "music/song.mp3" (upload the mp3 into the "music" folder)
     youtubeId: ""                        // e.g. the part after v= in a YouTube link
   },
 

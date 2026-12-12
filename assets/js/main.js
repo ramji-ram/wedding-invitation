@@ -422,26 +422,3 @@ setupForm("#song-form", "Songs", "Added! The DJ has your request. ♫", (d) => {
 loadList("Wishes", "#wish-wall", wishCard, "Be the first to leave a wish!");
 loadList("Songs", "#song-list", songChip, "No requests yet - add the first one!");
 
-/* ---------- 12. Contacts + share ---------- */
-C.contacts.forEach((c) => {
-  const digits = c.phone.replace(/[^0-9]/g, "");
-  const row = make("div", "card contact");
-  const buttons = make("div");
-  const call = make("a", "btn btn-small btn-outline", "Call");
-  call.href = "tel:" + c.phone;
-  const chat = make("a", "btn btn-small", "WhatsApp");
-  chat.href = "https://wa.me/" + digits;
-  chat.target = "_blank";
-  buttons.append(call, chat);
-  row.append(make("span", "", c.name), buttons);
-  $("#contacts").append(row);
-});
-
-$("#share-btn").onclick = () => {
-  const text = "You're invited to " + fillText.names + "'s wedding!";
-  if (navigator.share) {
-    navigator.share({ title: document.title, text: text, url: location.href }).catch(() => {});
-  } else {
-    window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + location.href), "_blank");
-  }
-};

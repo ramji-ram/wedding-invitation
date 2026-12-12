@@ -15,7 +15,7 @@ var WEDDING = {
     name: "Ramji",                                   // short name used in titles
     fullName: "Ramji",
     parents: "Son of Mr. Gurumoorthy & Mrs. Sumathi",
-    photo: "images/groom.png"
+    photo: "images/gallery/groom.png"
   },
   bride: {
     name: "Nandhini",

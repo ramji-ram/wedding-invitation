@@ -365,7 +365,7 @@ $("#seal").onclick = () => {
   setTimeout(() => cover.classList.add("gone"), wait + 1000);
 };
 
-/* ---------- 11. RSVP, wishes and songs (Google Sheet backend) ---------- */
+/* ---------- 11. Wishes and songs (Google Sheet backend) ---------- */
 function send(type, data) {
   return fetch(C.backendUrl, {
     method: "POST",
@@ -419,7 +419,6 @@ function loadList(tab, boxId, builder, emptyText) {
     .catch(() => list.append(make("p", "empty", "Could not load right now.")));
 }
 
-setupForm("#rsvp-form", "RSVP", "Thank you! We have your RSVP. ♥");
 setupForm("#wish-form", "Wishes", "Thank you for your blessing!", (d) => {
   $("#wish-wall").prepend(wishCard(d.name, d.text));
 });

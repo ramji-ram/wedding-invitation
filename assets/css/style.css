@@ -75,8 +75,10 @@ a { color: inherit; }
   opacity: .55;
 }
 .crest::after { content: ""; position: absolute; inset: 3px; border: 1px solid currentColor; border-radius: 50%; opacity: .35; }
-[data-crest] .l1 { transform: translate(.14em, -.1em); }
-[data-crest] .l2 { transform: translate(-.14em, .14em); font-size: .92em; }
+/* N sits a little lower-left, R a little higher-right, overlapping like a hand-drawn monogram */
+[data-crest] span { font-family: "Parisienne", cursive; font-size: 1.02em; }
+[data-crest] .l1 { transform: translate(.15em, .08em); }
+[data-crest] .l2 { transform: translate(-.15em, -.06em); }
 .crest.light { color: var(--accent-light); }
 .card-crest { font-size: 18px; margin: 0 auto 6px; }
 .footer-crest { font-size: 44px; color: var(--accent-light); margin: 0 auto 12px; }
@@ -424,10 +426,7 @@ a { color: inherit; }
 .song b { font-weight: 500; color: var(--primary); }
 .empty { text-align: center; font: italic 400 17px "Cormorant Garamond", serif; opacity: .75; }
 
-/* ---------- Contacts + footer ---------- */
-.contacts { display: grid; gap: 12px; max-width: 420px; margin-bottom: 26px; }
-.contact { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; text-align: left; font-size: 15px; }
-.contact div { display: flex; gap: 6px; }
+/* ---------- Footer ---------- */
 .hills { display: block; width: 100%; height: 70px; margin-bottom: -1px; }
 .footer { background: var(--primary-dark); color: var(--bg); text-align: center; padding: 30px 20px 40px; }
 .footer .script { font-size: 44px; color: var(--accent-light); }

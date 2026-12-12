@@ -92,7 +92,7 @@ document.querySelectorAll("[data-fill='names'], [data-fill='firstName'], [data-f
   el.textContent = "";
   words.forEach((w, i) => {
     if (i) el.append(" ");
-    if (/^[A-Z]/.test(w)) el.append(make("span", "cap", w[0]), w.slice(1));
+    if (/^[A-Z]/.test(w)) el.append(make("span", "cap cap-" + w[0], w[0]), w.slice(1));
     else el.append(w);
   });
 });

@@ -69,7 +69,6 @@ const fillText = {
   names: first.name + " & " + second.name,
   firstName: first.name,
   secondName: second.name,
-  initials: first.name[0] + "&" + second.name[0],
   coverDate: wd.month + " " + wd.day + ", " + wd.year,
   cardDate: wd.day + " " + wd.month.slice(0, 3) + " " + wd.year + " · " + C.city,
   heroDate: wd.weekday + " · " + wd.month + " " + wd.day + ", " + wd.year,
@@ -79,13 +78,17 @@ const fillText = {
   inviteLine: C.inviteLine,
   inviteText: C.inviteText,
   countdownTitle: C.countdownTitle,
-  hashtag: C.hashtag,
-  footerNote: C.footerNote
+  hashtag: C.hashtag
 };
 document.querySelectorAll("[data-fill]").forEach((el) => {
   el.textContent = fillText[el.dataset.fill] || "";
 });
 document.title = fillText.names + " - Wedding Invitation";
+
+// Gold monogram crest: the two letters from config.monogram, slightly overlapped
+document.querySelectorAll("[data-crest]").forEach((el) => {
+  el.append(make("span", "l1", C.monogram[0]), make("span", "l2", C.monogram[1]));
+});
 
 // Hero photo: only used if the file really exists
 const heroImg = new Image();
@@ -100,12 +103,18 @@ function personCard(p) {
 }
 $("#couple").append(personCard(first), make("div", "amp", "&"), personCard(second));
 
-/* ---------- 3. Our story ---------- */
-C.story.forEach((s) => {
-  const item = make("div", "moment");
-  item.append(make("p", "year", s.year), make("h3", "", s.title), make("p", "", s.text));
-  $("#timeline").append(item);
-});
+/* ========== 3. OUR STORY (start) ==========
+   Years come from config.js "story". The section hides itself when story is empty. */
+if (C.story && C.story.length && $("#timeline")) {
+  C.story.forEach((s) => {
+    const item = make("div", "moment");
+    item.append(make("p", "year", s.year), make("h3", "", s.title), make("p", "", s.text));
+    $("#timeline").append(item);
+  });
+} else if ($("#story")) {
+  $("#story").hidden = true;
+}
+/* ========== OUR STORY (end) ========== */
 
 /* ---------- 4. Events (one "Add to calendar" button each) ---------- */
 const venueText = C.venue.name + ", " + C.venue.address.join(" ");
@@ -230,21 +239,35 @@ tick();
   canvas.addEventListener("pointerup", () => { last = null; checkDone(); });
 })();
 
-/* ---------- 7. Gallery + swipeable photo viewer ---------- */
+/* ---------- 7. Gallery + swipeable photo viewer ----------
+   Shows every photo listed in config.js, however many. A missing file is skipped,
+   and the section hides itself when there are no photos (and no album link). */
+let photos = C.gallery.slice();
 let current = 0;
 const box = $("#lightbox");
 const boxImg = box.querySelector("img");
 
 function showPhoto(i) {
-  current = (i + C.gallery.length) % C.gallery.length;
-  boxImg.src = C.gallery[current];
+  current = (i + photos.length) % photos.length;
+  boxImg.src = photos[current];
   box.hidden = false;
 }
-C.gallery.forEach((src, i) => {
-  const img = photo(src);
-  img.onclick = () => showPhoto(i);
+function hideGalleryIfEmpty() {
+  if (!photos.length && !C.albumLink) $("#gallery").hidden = true;
+}
+C.gallery.forEach((src) => {
+  const img = make("img");
+  img.src = src;
+  img.alt = "";
+  img.onclick = () => showPhoto(photos.indexOf(src));
+  img.onerror = () => {
+    img.remove();
+    photos = photos.filter((p) => p !== src);
+    hideGalleryIfEmpty();
+  };
   $("#gallery-grid").append(img);
 });
+hideGalleryIfEmpty();
 box.querySelector(".lb-close").onclick = () => { box.hidden = true; };
 box.querySelector(".lb-prev").onclick = () => showPhoto(current - 1);
 box.querySelector(".lb-next").onclick = () => showPhoto(current + 1);

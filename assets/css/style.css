@@ -80,6 +80,16 @@ a { color: inherit; }
 [data-crest] .l1 { transform: translate(.15em, .08em); }
 [data-crest] .l2 { transform: translate(-.15em, -.06em); }
 .crest.light { color: var(--accent-light); }
+/* monogram artwork: the image is used as a stencil, so it takes the gold colour around it */
+.mono-art {
+  display: block;
+  width: 1.35em;
+  height: 1.35em;
+  background: currentColor;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+.seal-mono .mono-art { width: 1.65em; height: 1.65em; }
 .card-crest { font-size: 18px; margin: 0 auto 6px; }
 .footer-crest { font-size: 44px; color: var(--accent-light); margin: 0 auto 12px; }
 

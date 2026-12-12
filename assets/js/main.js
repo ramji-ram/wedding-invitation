@@ -4,6 +4,7 @@
    ========================================================== */
 const C = WEDDING;
 const $ = (selector) => document.querySelector(selector);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Small helper: make an element with a class and some text
 function make(tag, className, text) {
@@ -31,9 +32,14 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 function toDate(date, time) {                       // "2027-02-14", "09:00" -> real Date
   return new Date(date + "T" + time + ":00" + C.timezone);
 }
-function niceDate(date) {                           // -> "Sunday, 14 February 2027"
+function dateParts(date) {                          // "2027-02-14" -> { day: 14, month: "February", ... }
   const d = new Date(date + "T00:00:00Z");
-  return DAYS[d.getUTCDay()] + ", " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear();
+  return { day: d.getUTCDate(), month: MONTHS[d.getUTCMonth()], year: d.getUTCFullYear(),
+           weekday: DAYS[d.getUTCDay()], monthNum: d.getUTCMonth() + 1 };
+}
+function niceDate(date) {                           // -> "Sunday, 14 February 2027"
+  const p = dateParts(date);
+  return p.weekday + ", " + p.day + " " + p.month + " " + p.year;
 }
 function niceTime(time) {                           // "18:30" -> "6:30 PM"
   let [h, m] = time.split(":").map(Number);
@@ -50,19 +56,29 @@ const root = document.documentElement.style;
 root.setProperty("--primary", C.colors.primary);
 root.setProperty("--primary-dark", C.colors.primaryDark);
 root.setProperty("--accent", C.colors.accent);
+root.setProperty("--accent-light", C.colors.accentLight);
 root.setProperty("--bg", C.colors.background);
 root.setProperty("--soft", C.colors.soft);
+root.setProperty("--cover", C.colors.cover);
 root.setProperty("--text", C.colors.text);
 
 const first = C.showBrideFirst ? C.bride : C.groom;
 const second = C.showBrideFirst ? C.groom : C.bride;
+const wd = dateParts(C.weddingDate);
 const fillText = {
   names: first.name + " & " + second.name,
-  initials: first.name[0] + " & " + second.name[0],
-  longDate: niceDate(C.weddingDate),
-  welcomeLine: C.welcomeLine,
+  firstName: first.name,
+  secondName: second.name,
+  initials: first.name[0] + "&" + second.name[0],
+  coverDate: wd.month + " " + wd.day + ", " + wd.year,
+  cardDate: wd.day + " " + wd.month.slice(0, 3) + " " + wd.year + " · " + C.city,
+  heroDate: wd.weekday + " · " + wd.month + " " + wd.day + ", " + wd.year,
+  scratchDate: String(wd.day).padStart(2, "0") + " · " + String(wd.monthNum).padStart(2, "0") + " · " + wd.year,
+  firstFamily: C.showBrideFirst ? C.families.brideSide : C.families.groomSide,
+  secondFamily: C.showBrideFirst ? C.families.groomSide : C.families.brideSide,
+  inviteLine: C.inviteLine,
   inviteText: C.inviteText,
-  city: C.city,
+  countdownTitle: C.countdownTitle,
   hashtag: C.hashtag,
   footerNote: C.footerNote
 };
@@ -137,13 +153,14 @@ C.events.forEach((ev) => {
   card.append(
     make("div", "icon", ev.icon),
     make("h3", "", ev.title),
-    make("p", "when", niceDate(ev.date) + " · " + niceTime(ev.start) + " - " + niceTime(ev.end)),
+    make("p", "when", niceDate(ev.date)),
+    make("p", "when", niceTime(ev.start) + " - " + niceTime(ev.end)),
     make("p", "where", ev.venue + ", " + ev.address)
   );
   if (ev.dressCode) card.append(make("p", "dress", "Dress code: " + ev.dressCode));
 
   const actions = make("div", "actions");
-  const gcal = make("a", "btn btn-small", "Google Calendar");
+  const gcal = make("a", "btn btn-small btn-outline", "Google Calendar");
   gcal.href = googleCalendarLink(ev);
   gcal.target = "_blank";
   const ics = make("button", "btn btn-small btn-outline", "Apple / Outlook");
@@ -163,7 +180,7 @@ const target = toDate(C.weddingDate, C.weddingTime).getTime();
 function tick() {
   let diff = target - Date.now();
   if (diff <= 0) {
-    $("#countdown").innerHTML = '<div class="done">Just Married! 💍</div>';
+    $("#countdown").innerHTML = '<div class="done">Just Married! ♥</div>';
     clearInterval(timer);
     return;
   }
@@ -179,7 +196,70 @@ function tick() {
 const timer = setInterval(tick, 1000);
 tick();
 
-/* ---------- 6. Gallery + swipeable photo viewer ---------- */
+/* ---------- 6. Scratch-to-reveal gold heart ---------- */
+(function scratchCard() {
+  const wrap = $("#scratch");
+  const canvas = $("#scratch-canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = 180 * scale;
+  canvas.height = 165 * scale;
+  ctx.scale(scale, scale);
+
+  // paint the gold foil
+  const gold = ctx.createLinearGradient(0, 0, 180, 165);
+  gold.addColorStop(0, "#b8913a");
+  gold.addColorStop(0.4, "#ecd08c");
+  gold.addColorStop(0.7, "#c19a3f");
+  gold.addColorStop(1, "#e2c27a");
+  ctx.fillStyle = gold;
+  ctx.fillRect(0, 0, 180, 165);
+  ctx.fillStyle = "rgba(92, 46, 49, .75)";
+  ctx.font = "500 9px Jost, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("S C R A T C H   T O   R E V E A L", 90, 70);
+
+  // scratching removes the foil along the finger's path
+  let last = null;
+  let strokes = 0;
+  function point(e) {
+    const box = canvas.getBoundingClientRect();
+    return { x: (e.clientX - box.left) * (180 / box.width), y: (e.clientY - box.top) * (165 / box.height) };
+  }
+  function rub(e) {
+    if (!last) return;
+    const p = point(e);
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.lineWidth = 30;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    last = p;
+    strokes++;
+    if (strokes % 15 === 0) checkDone();
+  }
+  function checkDone() {
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let clear = 0;
+    for (let i = 3; i < pixels.length; i += 16) if (pixels[i] === 0) clear++;
+    // the heart covers about 70% of the box, so 35% of the box is half the heart
+    if (clear / (pixels.length / 16) > 0.35 && !wrap.classList.contains("done")) {
+      wrap.classList.add("done");
+      petalShower(25);
+    }
+  }
+  canvas.addEventListener("pointerdown", (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    last = point(e);
+    rub(e);
+  });
+  canvas.addEventListener("pointermove", rub);
+  canvas.addEventListener("pointerup", () => { last = null; checkDone(); });
+})();
+
+/* ---------- 7. Gallery + swipeable photo viewer ---------- */
 let current = 0;
 const box = $("#lightbox");
 const boxImg = box.querySelector("img");
@@ -215,7 +295,7 @@ if (C.albumLink) {
   $("#album-wrap").hidden = false;
 }
 
-/* ---------- 7. Fade sections in while scrolling ---------- */
+/* ---------- 8. Fade sections in while scrolling ---------- */
 const watcher = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); watcher.unobserve(e.target); }
@@ -223,7 +303,7 @@ const watcher = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 document.querySelectorAll(".reveal").forEach((el) => watcher.observe(el));
 
-/* ---------- 8. Music ---------- */
+/* ---------- 9. Music ---------- */
 const musicBtn = $("#music-btn");
 const holder = $("#music-holder");
 let audio = null;
@@ -254,30 +334,38 @@ if (C.music.file || C.music.youtubeId) {
   musicBtn.onclick = () => (playing ? pauseMusic() : playMusic());
 }
 
-/* ---------- 9. Opening the envelope + petal shower ---------- */
-function petalShower() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const colours = ["#e8a3a8", "#f3c7c9", "#d98a90", C.colors.accent];
-  for (let i = 0; i < 40; i++) {
+/* ---------- 10. Opening the envelope + petal shower ---------- */
+function petalShower(count) {
+  if (calm) return;
+  const colours = ["#e8a3a8", "#f3c7c9", "#d98a90", "#b85c63", C.colors.accentLight];
+  for (let i = 0; i < count; i++) {
     const p = make("span", "petal");
     p.style.left = Math.random() * 100 + "vw";
     p.style.background = colours[i % colours.length];
-    p.style.animationDuration = 3 + Math.random() * 3 + "s";
+    p.style.animationDuration = 4 + Math.random() * 3 + "s";
     p.style.animationDelay = Math.random() * 1.5 + "s";
     document.body.append(p);
-    setTimeout(() => p.remove(), 8000);
+    setTimeout(() => p.remove(), 9000);
   }
 }
+
 $("#seal").onclick = () => {
   const cover = $("#cover");
-  cover.classList.add("open");
-  document.body.classList.remove("locked");
+  if (cover.classList.contains("opening")) return;
   playMusic();                     // browsers only allow music after a tap, so it starts here
-  petalShower();
-  setTimeout(() => cover.classList.add("gone"), 1200);
+  cover.classList.add("opening");  // fade the text above the envelope
+  $("#envelope").classList.add("open");   // seal breaks, flap lifts, card slides up
+
+  const wait = calm ? 0 : 2200;
+  setTimeout(() => {
+    cover.classList.add("fade");   // whole cover fades away to show the first screen
+    document.body.classList.remove("locked");
+    petalShower(40);
+  }, wait);
+  setTimeout(() => cover.classList.add("gone"), wait + 1000);
 };
 
-/* ---------- 10. RSVP, wishes and songs (Google Sheet backend) ---------- */
+/* ---------- 11. RSVP, wishes and songs (Google Sheet backend) ---------- */
 function send(type, data) {
   return fetch(C.backendUrl, {
     method: "POST",
@@ -331,17 +419,17 @@ function loadList(tab, boxId, builder, emptyText) {
     .catch(() => list.append(make("p", "empty", "Could not load right now.")));
 }
 
-setupForm("#rsvp-form", "RSVP", "Thank you! We have your RSVP. 💛");
+setupForm("#rsvp-form", "RSVP", "Thank you! We have your RSVP. ♥");
 setupForm("#wish-form", "Wishes", "Thank you for your blessing!", (d) => {
   $("#wish-wall").prepend(wishCard(d.name, d.text));
 });
-setupForm("#song-form", "Songs", "Added! The DJ has your request. 🎶", (d) => {
+setupForm("#song-form", "Songs", "Added! The DJ has your request. ♫", (d) => {
   $("#song-list").prepend(songChip(d.name, d.text));
 });
 loadList("Wishes", "#wish-wall", wishCard, "Be the first to leave a wish!");
 loadList("Songs", "#song-list", songChip, "No requests yet - add the first one!");
 
-/* ---------- 11. Contacts + share ---------- */
+/* ---------- 12. Contacts + share ---------- */
 C.contacts.forEach((c) => {
   const digits = c.phone.replace(/[^0-9]/g, "");
   const row = make("div", "card contact");
@@ -357,7 +445,7 @@ C.contacts.forEach((c) => {
 });
 
 $("#share-btn").onclick = () => {
-  const text = "You're invited to " + fillText.names + "'s wedding! 💍";
+  const text = "You're invited to " + fillText.names + "'s wedding!";
   if (navigator.share) {
     navigator.share({ title: document.title, text: text, url: location.href }).catch(() => {});
   } else {

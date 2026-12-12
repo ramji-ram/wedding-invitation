@@ -29,16 +29,17 @@ You only need to touch **config.js**, the **images** folder, and (once) the top 
 
 ## 2. What the site does
 
-- Envelope cover with a gold wax seal; tapping it opens the invite, starts the music and drops petals
-- Big photo first screen with names, date and city
-- Live countdown that turns into "Just Married!" on the day
+- Blush-pink cover with a cream envelope and a gold wax seal. Tapping the seal breaks it, lifts the flap, slides the invitation card out, starts the music and drops petals
+- Full-photo first screen with the couple's initials, names in script and the date
+- "You Are Invited" section with both families' names
+- Maroon countdown band with a gold heart guests scratch with a finger to reveal the date
 - The Couple, Our Story timeline, Events cards
 - Each event has **Google Calendar**, **Apple / Outlook** (downloads a calendar file) and **Directions** buttons
 - Events automatically show an "Up next" or "Happening now" badge
 - Photo gallery with a full-screen viewer you can swipe on a phone
 - RSVP form, wishes wall and DJ song requests, all saved to your own Google Sheet
 - Call and WhatsApp buttons for family contacts, and a Share button (uses the phone's share menu)
-- Bottom menu bar on phones, floating top menu on computers
+- Colours: maroon, gold, ivory and blush (all changeable in config.js)
 - Respects phones set to "reduce motion"
 
 No frameworks and no build step: plain HTML, CSS and JavaScript.

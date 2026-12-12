@@ -21,7 +21,7 @@ var WEDDING = {
     name: "Nandhini",
     fullName: "Nandhini",
     parents: "Daughter of Mr. Mukundan & Mrs. Geetha",
-    photo: "images/bride.JPG"
+    photo: "images/bride.jpeg"
   },
   showBrideFirst: false,          // true = "Meera & Arjun", false = "Arjun & Meera"
   monogram: "NR",                 // two letters for the gold crest, used only if monogramImage is ""

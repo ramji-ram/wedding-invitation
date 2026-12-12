@@ -24,6 +24,7 @@ var WEDDING = {
     photo: "images/bride.jpg"
   },
   showBrideFirst: false,          // true = "Meera & Arjun", false = "Arjun & Meera"
+  monogram: "NR",                 // two letters in the gold crest (cover, letter, seal, first screen, footer)
 
   /* ---------- "You Are Invited" section ---------- */
   families: {
@@ -44,6 +45,8 @@ var WEDDING = {
   /* ---------- Photos ---------- */
   heroPhoto: "images/hero.jpg",          // big photo on the first screen
 
+  // Gallery: list as many photos as you like - the layout adjusts to the number.
+  // Add a photo: upload it to images/gallery and add its line here. Remove: delete the line.
   gallery: [
     "images/gallery/photo1.jpg",
     "images/gallery/photo2.jpg",
@@ -53,7 +56,10 @@ var WEDDING = {
     "images/gallery/photo6.jpg"
   ],
 
-  /* ---------- Our story (add or remove blocks) ---------- */
+  /* ---------- Our story ----------
+     Add a year:    copy one { year: ..., title: ..., text: ... }, line and change it.
+     Remove a year: delete its line.
+     Hide the whole section: change it to   story: [],   */
   story: [
     { year: "2019", title: "First hello",  text: "We met at a friend's birthday and talked until the cake was gone." },
     { year: "2023", title: "The question", text: "A sunset at the beach, a ring, and a very happy yes." },
@@ -117,7 +123,5 @@ var WEDDING = {
     soft: "#f9ece3",                     // blush section background
     cover: "#f1d3d6",                    // pink behind the envelope
     text: "#432c28"                      // body text
-  },
-
-  footerNote: "With love, the Kumar & Krishnan families"
+  }
 };

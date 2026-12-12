@@ -27,7 +27,7 @@
   <div id="cover" class="cover">
     <div class="cover-inner">
       <p class="kicker">You Are Invited</p>
-      <p class="monogram" data-fill="initials"></p>
+      <p class="crest" data-crest></p>
       <p class="kicker small" data-fill="coverDate"></p>
       <p class="cover-names">
         <span data-fill="firstName"></span>
@@ -38,14 +38,14 @@
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
         <div class="env-card">
-          <p class="card-mono" data-fill="initials"></p>
+          <p class="crest card-crest" data-crest></p>
           <p class="card-names" data-fill="names"></p>
           <p class="card-date" data-fill="cardDate"></p>
         </div>
         <div class="env-pocket"></div>
         <div class="env-flap"></div>
         <button id="seal" class="seal" aria-label="Open the invitation">
-          <span data-fill="initials"></span>
+          <span class="seal-mono" data-crest></span>
         </button>
       </div>
 
@@ -60,7 +60,7 @@
   <header id="home" class="hero">
     <div class="hero-bg" id="hero-bg"></div>
     <div class="hero-text">
-      <p class="monogram light" data-fill="initials"></p>
+      <p class="crest light" data-crest></p>
       <h1 class="script hero-names">
         <span data-fill="firstName"></span>
         <span class="amp">&amp;</span>
@@ -114,12 +114,15 @@
       <div class="couple" id="couple"></div>
     </section>
 
-    <!-- 6. Our story -->
+    <!-- ===== 6. OUR STORY (start) =====
+         Hides itself when config.js has  story: []
+         To remove it from the code completely, delete from here down to "OUR STORY (end)". -->
     <section id="story" class="section reveal">
       <p class="kicker center">How we got here</p>
       <h2 class="title">Our Story</h2>
       <div class="timeline" id="timeline"></div>
     </section>
+    <!-- ===== OUR STORY (end) ===== -->
 
     <!-- 7. Events -->
     <section id="events" class="section soft reveal">
@@ -140,9 +143,14 @@
       <p class="venue-address" id="venue-address"></p>
       <p class="venue-note" id="venue-note"></p>
       <a class="btn" id="venue-map" target="_blank" rel="noopener">Open in Google Maps</a>
+      <svg class="valley" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path class="v1" d="M0 58 C200 28 360 78 560 54 C760 30 900 70 1100 44 C1260 26 1360 48 1440 38 L1440 120 L0 120 Z"/>
+        <path class="v2" d="M0 84 C240 58 420 100 680 78 C920 58 1120 96 1440 70 L1440 120 L0 120 Z"/>
+        <path class="v3" d="M0 106 C300 88 560 116 860 100 C1100 90 1280 112 1440 98 L1440 120 L0 120 Z"/>
+      </svg>
     </section>
 
-    <!-- 9. Photo gallery -->
+    <!-- 9. Photo gallery: shows every photo listed in config.js (any number) -->
     <section id="gallery" class="section soft reveal">
       <p class="kicker center">Two hearts</p>
       <h2 class="title">Our Moments</h2>
@@ -193,9 +201,9 @@
     <path d="M0 95 C300 55 520 120 820 85 C1080 55 1260 110 1440 80 L1440 120 L0 120 Z" fill="#b8787b"/>
   </svg>
   <footer class="footer">
+    <p class="crest footer-crest" data-crest></p>
     <p class="script" data-fill="names"></p>
     <p class="kicker small" data-fill="hashtag"></p>
-    <p data-fill="footerNote"></p>
   </footer>
 
   <!-- Music button (shown only when music is set in config.js) -->

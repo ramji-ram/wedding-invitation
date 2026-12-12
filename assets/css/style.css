@@ -29,6 +29,7 @@ a { color: inherit; }
 
 .script { font-family: "Great Vibes", cursive; font-weight: 400; }
 .cap { font-family: "Parisienne", cursive; font-size: 1.1em; margin-right: -.06em; }   /* capital letters in script names */
+.cap-R { font-size: 1.25em; margin-right: -.08em; }   /* R is drawn shorter in this font, so it is made a little bigger to match N */
 .center { text-align: center; }
 
 /* Small gold label above titles, e.g. "WITH JOY IN OUR HEARTS" */

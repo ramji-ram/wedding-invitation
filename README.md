@@ -22,7 +22,7 @@ wedding-invitation/
 │   ├── preview.jpg            (you add)  WhatsApp share preview
 │   └── gallery/photo1.jpg ... (you add)  gallery photos
 ├── music/song.mp3             (optional, you add)
-└── google-apps-script/Code.gs  backend for RSVP + wishes + songs (runs in Google, not here)
+└── google-apps-script/Code.gs  backend for wishes + songs (runs in Google, not here)
 ```
 
 You only need to touch **config.js**, the **images** folder, and (once) the top of **index.html**.
@@ -37,7 +37,7 @@ You only need to touch **config.js**, the **images** folder, and (once) the top 
 - Each event has **Google Calendar**, **Apple / Outlook** (downloads a calendar file) and **Directions** buttons
 - Events automatically show an "Up next" or "Happening now" badge
 - Photo gallery with a full-screen viewer you can swipe on a phone
-- RSVP form, wishes wall and DJ song requests, all saved to your own Google Sheet
+- Wishes wall and DJ song requests, both saved to your own Google Sheet
 - Call and WhatsApp buttons for family contacts, and a Share button (uses the phone's share menu)
 - Colours: maroon, gold, ivory and blush (all changeable in config.js)
 - Respects phones set to "reduce motion"
@@ -69,14 +69,14 @@ Photo names are listed in `images/README.md`.
 
 Keep photos under ~400 KB each (use squoosh.app) so the site is quick on mobile data.
 
-## 5. Turn on RSVP, wishes and songs (one time, about 10 minutes)
+## 5. Turn on wishes and songs (one time, about 10 minutes)
 
 The website itself cannot store anything, so it sends messages to a Google Sheet that you own.
 
 1. Go to sheets.google.com and create a blank sheet, e.g. "Wedding guests".
 2. In the sheet: **Extensions → Apps Script**.
 3. Delete what is there, then paste everything from `google-apps-script/Code.gs` in this repo. Click **Save**.
-   - Optional: put your email in `NOTIFY_EMAIL` to get an email for every RSVP.
+   - Optional: put your email in `NOTIFY_EMAIL` to get an email for every wish or song request.
 4. Click **Deploy → New deployment**. Click the gear next to "Select type" and choose **Web app**.
    - Execute as: **Me**
    - Who has access: **Anyone**
@@ -84,7 +84,7 @@ The website itself cannot store anything, so it sends messages to a Google Sheet
 6. Copy the **Web app URL** (it ends with `/exec`).
 7. Paste it into `config.js` as `backendUrl: "https://script.google.com/macros/s/.../exec",` and commit.
 
-The sheet will create three tabs by itself: **RSVP** (private), **Wishes** and **Songs** (shown on the site).
+The sheet will create two tabs by itself: **Wishes** and **Songs** (both shown on the site).
 To hide a wish, just delete its row in the sheet.
 
 If you change Code.gs later: **Deploy → Manage deployments → pencil → Version: New version → Deploy** (the URL stays the same).
@@ -113,4 +113,4 @@ Optional: if you name a repo exactly `<username>.github.io`, it becomes `https:/
 
 ## 9. Try changes on your computer first (optional)
 
-Download the repo (**Code → Download ZIP**), unzip it, and double-click `index.html`. Everything works except the RSVP/wish forms, which need the live site or a local server (`python -m http.server` in the folder, then open http://localhost:8000).
+Download the repo (**Code → Download ZIP**), unzip it, and double-click `index.html`. Everything works except the wish and song forms, which need the live site or a local server (`python -m http.server` in the folder, then open http://localhost:8000).

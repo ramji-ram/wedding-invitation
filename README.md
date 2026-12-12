@@ -33,9 +33,9 @@ You only need to touch **config.js**, the **images** folder, and (once) the top 
 - Full-photo first screen with the couple's initials, names in script and the date
 - "You Are Invited" section with both families' names
 - Maroon countdown band with a gold heart guests scratch with a finger to reveal the date
-- The Couple, Our Story timeline, Events cards
-- Each event has **Google Calendar**, **Apple / Outlook** (downloads a calendar file) and **Directions** buttons
-- Events automatically show an "Up next" or "Happening now" badge
+- The Couple and Our Story timeline
+- Events cards (icon, name, date, time) with one **Add to calendar** button each
+- Venue section with the hall's name, address, a short note and an **Open in Google Maps** button
 - Photo gallery with a full-screen viewer you can swipe on a phone
 - Wishes wall and DJ song requests, both saved to your own Google Sheet
 - Call and WhatsApp buttons for family contacts, and a Share button (uses the phone's share menu)

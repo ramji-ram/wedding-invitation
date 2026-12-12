@@ -44,7 +44,7 @@ var WEDDING = {
   city: "Chennai",
 
   /* ---------- Photos ---------- */
-  heroPhoto: "images/DEV05174.jpg",          // big photo on the first screen
+  heroPhoto: "images/DEV05174.JPG",          // big photo on the first screen
 
   // Gallery: list as many photos as you like - the layout adjusts to the number.
   // Add a photo: upload it to images/gallery and add its line here. Remove: delete the line.

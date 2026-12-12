@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wedding Invitation</title>
+
+  <!-- EDIT: these lines control the preview card on WhatsApp / Facebook.
+       They cannot read config.js, so type the names and your site link here. -->
+  <meta name="description" content="You are invited to our wedding.">
+  <meta property="og:title" content="Arjun & Meera - Wedding Invitation">
+  <meta property="og:description" content="Join us on 14 February 2027 in Chennai.">
+  <meta property="og:image" content="https://ramji-ram.github.io/wedding-invitation/images/preview.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1f4e46">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="locked">
+
+  <!-- 1. Envelope cover: guests tap the seal to open -->
+  <div id="cover" class="cover">
+    <div class="cover-inner">
+      <p class="cover-small">You are invited</p>
+      <h1 class="cover-names" data-fill="names"></h1>
+      <button id="seal" class="seal" aria-label="Open the invitation">
+        <span data-fill="initials"></span>
+      </button>
+      <p class="cover-hint">Tap the seal to open</p>
+    </div>
+  </div>
+
+  <!-- 2. First screen -->
+  <header id="home" class="hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-text">
+      <p class="eyebrow" data-fill="welcomeLine"></p>
+      <h1 class="script big" data-fill="names"></h1>
+      <p class="hero-date" data-fill="longDate"></p>
+      <p class="hero-city" data-fill="city"></p>
+      <a href="#events" class="btn btn-light">See the events</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Invitation text + countdown -->
+    <section class="section center reveal">
+      <p class="lead" data-fill="inviteText"></p>
+      <div class="countdown" id="countdown">
+        <div><b id="cd-days">0</b><span>Days</span></div>
+        <div><b id="cd-hours">00</b><span>Hours</span></div>
+        <div><b id="cd-mins">00</b><span>Minutes</span></div>
+        <div><b id="cd-secs">00</b><span>Seconds</span></div>
+      </div>
+      <p class="hashtag" data-fill="hashtag"></p>
+    </section>
+
+    <!-- 4. Bride and groom -->
+    <section class="section soft reveal">
+      <h2 class="title">The Couple</h2>
+      <div class="couple" id="couple"></div>
+    </section>
+
+    <!-- 5. Our story -->
+    <section id="story" class="section reveal">
+      <h2 class="title">Our Story</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- 6. Events -->
+    <section id="events" class="section soft reveal">
+      <h2 class="title">Wedding Events</h2>
+      <div class="events" id="event-list"></div>
+    </section>
+
+    <!-- 7. Photo gallery -->
+    <section id="gallery" class="section reveal">
+      <h2 class="title">Moments</h2>
+      <div class="gallery" id="gallery-grid"></div>
+      <p class="center" id="album-wrap" hidden>
+        <a class="btn" id="album-link" target="_blank" rel="noopener">Add your photos to our album</a>
+      </p>
+    </section>
+
+    <!-- 8. RSVP -->
+    <section id="rsvp" class="section soft reveal">
+      <h2 class="title">Will You Join Us?</h2>
+      <form id="rsvp-form" class="card form">
+        <input name="name" placeholder="Your name" required maxlength="80">
+        <div class="choice">
+          <label><input type="radio" name="attending" value="Yes" checked> Joyfully attending</label>
+          <label><input type="radio" name="attending" value="No"> Sadly can't make it</label>
+        </div>
+        <input name="guests" type="number" min="1" max="20" value="1" placeholder="Number of guests">
+        <textarea name="message" rows="2" maxlength="300" placeholder="Anything we should know? (optional)"></textarea>
+        <button class="btn" type="submit">Send RSVP</button>
+        <p class="status"></p>
+      </form>
+    </section>
+
+    <!-- 9. Wishes wall -->
+    <section id="wishes" class="section reveal">
+      <h2 class="title">Wishes &amp; Blessings</h2>
+      <form id="wish-form" class="card form">
+        <input name="name" placeholder="Your name" required maxlength="80">
+        <textarea name="text" rows="3" placeholder="Write a wish for the couple" required maxlength="400"></textarea>
+        <button class="btn" type="submit">Post my wish</button>
+        <p class="status"></p>
+      </form>
+      <div class="wall" id="wish-wall"></div>
+    </section>
+
+    <!-- 10. Song requests -->
+    <section id="songs" class="section soft reveal">
+      <h2 class="title">Request a Song</h2>
+      <form id="song-form" class="card form row-form">
+        <input name="name" placeholder="Your name" required maxlength="80">
+        <input name="text" placeholder="Song name" required maxlength="120">
+        <button class="btn" type="submit">Add</button>
+        <p class="status"></p>
+      </form>
+      <div class="songs" id="song-list"></div>
+    </section>
+
+    <!-- 11. Contact + share -->
+    <section class="section center reveal">
+      <h2 class="title">Need Help?</h2>
+      <div class="contacts" id="contacts"></div>
+      <button class="btn btn-outline" id="share-btn" type="button">Share this invitation</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="script" data-fill="names"></p>
+    <p data-fill="footerNote"></p>
+  </footer>
+
+  <!-- Mobile bottom bar -->
+  <nav class="bottom-nav" aria-label="Quick links">
+    <a href="#home"><span>🏠</span>Home</a>
+    <a href="#events"><span>📅</span>Events</a>
+    <a href="#rsvp"><span>✉️</span>RSVP</a>
+    <a href="#wishes"><span>💌</span>Wishes</a>
+  </nav>
+
+  <!-- Music button (shown only when music is set in config.js) -->
+  <button id="music-btn" class="music-btn" type="button" aria-label="Play or pause music" hidden>♫</button>
+  <div id="music-holder"></div>
+
+  <!-- Photo viewer -->
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lb-close" aria-label="Close">×</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <img alt="">
+    <button class="lb-next" aria-label="Next">›</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

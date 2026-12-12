@@ -28,6 +28,7 @@ img { max-width: 100%; display: block; }
 a { color: inherit; }
 
 .script { font-family: "Great Vibes", cursive; font-weight: 400; }
+.cap { font-family: "Parisienne", cursive; font-size: 1.1em; margin-right: -.06em; }   /* capital letters in script names */
 .center { text-align: center; }
 
 /* Small gold label above titles, e.g. "WITH JOY IN OUR HEARTS" */
@@ -264,7 +265,7 @@ a { color: inherit; }
 @keyframes slowzoom { from { transform: scale(1.1); } to { transform: scale(1); } }
 .hero-text { position: relative; padding: 0 20px 40px; }
 .hero-names { font-size: clamp(52px, 14vw, 96px); line-height: 1.05; text-shadow: 0 2px 20px rgba(0, 0, 0, .3); }
-.hero-names span { display: block; }
+.hero-names > span { display: block; }
 .hero-names .amp { font-size: .45em; color: var(--accent-light); }
 .divider { display: flex; align-items: center; gap: 12px; justify-content: center; margin: 18px auto 10px; color: var(--accent-light); }
 .divider::before, .divider::after { content: ""; width: 70px; height: 1px; background: var(--accent-light); opacity: .7; }

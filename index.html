@@ -13,25 +13,46 @@
   <meta property="og:image" content="https://ramji-ram.github.io/wedding-invitation/images/preview.jpg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1f4e46">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#8a4448">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c19a3f'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="locked">
 
-  <!-- 1. Envelope cover: guests tap the seal to open -->
+  <!-- 1. Cover with the sealed envelope -->
   <div id="cover" class="cover">
     <div class="cover-inner">
-      <p class="cover-small">You are invited</p>
-      <h1 class="cover-names" data-fill="names"></h1>
-      <button id="seal" class="seal" aria-label="Open the invitation">
-        <span data-fill="initials"></span>
-      </button>
-      <p class="cover-hint">Tap the seal to open</p>
+      <p class="kicker">You Are Invited</p>
+      <p class="monogram" data-fill="initials"></p>
+      <p class="kicker small" data-fill="coverDate"></p>
+      <p class="cover-names">
+        <span data-fill="firstName"></span>
+        <em>and</em>
+        <span data-fill="secondName"></span>
+      </p>
+
+      <div class="envelope" id="envelope">
+        <div class="env-back"></div>
+        <div class="env-card">
+          <p class="card-mono" data-fill="initials"></p>
+          <p class="card-names" data-fill="names"></p>
+          <p class="card-date" data-fill="cardDate"></p>
+        </div>
+        <div class="env-pocket"></div>
+        <div class="env-flap"></div>
+        <button id="seal" class="seal" aria-label="Open the invitation">
+          <span data-fill="initials"></span>
+        </button>
+      </div>
+
+      <svg class="flourish" viewBox="0 0 60 16" aria-hidden="true">
+        <path d="M2 4 Q30 22 58 4 M30 13 L30 9 M22 10 Q26 4 30 9 Q34 4 38 10" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      </svg>
+      <p class="kicker small">Tap the seal to open</p>
     </div>
   </div>
 
@@ -39,56 +60,87 @@
   <header id="home" class="hero">
     <div class="hero-bg" id="hero-bg"></div>
     <div class="hero-text">
-      <p class="eyebrow" data-fill="welcomeLine"></p>
-      <h1 class="script big" data-fill="names"></h1>
-      <p class="hero-date" data-fill="longDate"></p>
-      <p class="hero-city" data-fill="city"></p>
-      <a href="#events" class="btn btn-light">See the events</a>
+      <p class="monogram light" data-fill="initials"></p>
+      <h1 class="script hero-names">
+        <span data-fill="firstName"></span>
+        <span class="amp">&amp;</span>
+        <span data-fill="secondName"></span>
+      </h1>
+      <div class="divider"><span>♥</span></div>
+      <p class="hero-date" data-fill="heroDate"></p>
+      <a href="#invited" class="scroll-hint" aria-label="Scroll down">⌄</a>
     </div>
   </header>
 
   <main>
-    <!-- 3. Invitation text + countdown -->
-    <section class="section center reveal">
-      <p class="lead" data-fill="inviteText"></p>
+    <!-- 3. You are invited -->
+    <section id="invited" class="section center reveal">
+      <p class="kicker">With joy in our hearts</p>
+      <h2 class="title">You Are Invited</h2>
+      <p class="script invite-line" data-fill="inviteLine"></p>
+      <p class="family" data-fill="firstFamily"></p>
+      <p class="family-label">Family</p>
+      <p class="script amp-small">&amp;</p>
+      <p class="family" data-fill="secondFamily"></p>
+      <p class="family-label">Family</p>
+      <p class="invite-text" data-fill="inviteText"></p>
+      <p class="script signoff" data-fill="names"></p>
+    </section>
+
+    <!-- 4. Countdown + scratch heart -->
+    <section class="section band center reveal">
+      <p class="kicker">Counting down</p>
+      <h2 class="title light" data-fill="countdownTitle"></h2>
+      <div class="scratch" id="scratch">
+        <div class="scratch-under">
+          <span class="kicker small">Save the date</span>
+          <b data-fill="scratchDate"></b>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <p class="kicker small muted">Rub the gold to reveal our date</p>
       <div class="countdown" id="countdown">
         <div><b id="cd-days">0</b><span>Days</span></div>
         <div><b id="cd-hours">00</b><span>Hours</span></div>
         <div><b id="cd-mins">00</b><span>Minutes</span></div>
         <div><b id="cd-secs">00</b><span>Seconds</span></div>
       </div>
-      <p class="hashtag" data-fill="hashtag"></p>
     </section>
 
-    <!-- 4. Bride and groom -->
+    <!-- 5. The couple -->
     <section class="section soft reveal">
+      <p class="kicker center">Bride &amp; Groom</p>
       <h2 class="title">The Couple</h2>
       <div class="couple" id="couple"></div>
     </section>
 
-    <!-- 5. Our story -->
+    <!-- 6. Our story -->
     <section id="story" class="section reveal">
+      <p class="kicker center">How we got here</p>
       <h2 class="title">Our Story</h2>
       <div class="timeline" id="timeline"></div>
     </section>
 
-    <!-- 6. Events -->
+    <!-- 7. Events -->
     <section id="events" class="section soft reveal">
+      <p class="kicker center">The celebrations</p>
       <h2 class="title">Wedding Events</h2>
       <div class="events" id="event-list"></div>
     </section>
 
-    <!-- 7. Photo gallery -->
+    <!-- 8. Photo gallery -->
     <section id="gallery" class="section reveal">
-      <h2 class="title">Moments</h2>
+      <p class="kicker center">Two hearts</p>
+      <h2 class="title">Our Moments</h2>
       <div class="gallery" id="gallery-grid"></div>
       <p class="center" id="album-wrap" hidden>
         <a class="btn" id="album-link" target="_blank" rel="noopener">Add your photos to our album</a>
       </p>
     </section>
 
-    <!-- 8. RSVP -->
+    <!-- 9. RSVP -->
     <section id="rsvp" class="section soft reveal">
+      <p class="kicker center">Kindly reply</p>
       <h2 class="title">Will You Join Us?</h2>
       <form id="rsvp-form" class="card form">
         <input name="name" placeholder="Your name" required maxlength="80">
@@ -103,8 +155,9 @@
       </form>
     </section>
 
-    <!-- 9. Wishes wall -->
+    <!-- 10. Wishes wall -->
     <section id="wishes" class="section reveal">
+      <p class="kicker center">Leave a note</p>
       <h2 class="title">Wishes &amp; Blessings</h2>
       <form id="wish-form" class="card form">
         <input name="name" placeholder="Your name" required maxlength="80">
@@ -115,8 +168,9 @@
       <div class="wall" id="wish-wall"></div>
     </section>
 
-    <!-- 10. Song requests -->
+    <!-- 11. Song requests -->
     <section id="songs" class="section soft reveal">
+      <p class="kicker center">For the dance floor</p>
       <h2 class="title">Request a Song</h2>
       <form id="song-form" class="card form row-form">
         <input name="name" placeholder="Your name" required maxlength="80">
@@ -127,26 +181,25 @@
       <div class="songs" id="song-list"></div>
     </section>
 
-    <!-- 11. Contact + share -->
+    <!-- 12. Contact + share -->
     <section class="section center reveal">
+      <p class="kicker">We are here to help</p>
       <h2 class="title">Need Help?</h2>
       <div class="contacts" id="contacts"></div>
       <button class="btn btn-outline" id="share-btn" type="button">Share this invitation</button>
     </section>
   </main>
 
+  <!-- Soft hills above the footer -->
+  <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C240 20 420 110 720 60 C1000 15 1200 95 1440 50 L1440 120 L0 120 Z" fill="#e9cfc8"/>
+    <path d="M0 95 C300 55 520 120 820 85 C1080 55 1260 110 1440 80 L1440 120 L0 120 Z" fill="#b8787b"/>
+  </svg>
   <footer class="footer">
     <p class="script" data-fill="names"></p>
+    <p class="kicker small" data-fill="hashtag"></p>
     <p data-fill="footerNote"></p>
   </footer>
-
-  <!-- Mobile bottom bar -->
-  <nav class="bottom-nav" aria-label="Quick links">
-    <a href="#home"><span>🏠</span>Home</a>
-    <a href="#events"><span>📅</span>Events</a>
-    <a href="#rsvp"><span>✉️</span>RSVP</a>
-    <a href="#wishes"><span>💌</span>Wishes</a>
-  </nav>
 
   <!-- Music button (shown only when music is set in config.js) -->
   <button id="music-btn" class="music-btn" type="button" aria-label="Play or pause music" hidden>♫</button>

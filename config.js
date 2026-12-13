@@ -50,8 +50,8 @@ var WEDDING = {
   // Add a photo: upload it to images/gallery and add its line here. Remove: delete the line.
   gallery: [
     "images/gallery/DEV04461.JPG",
-    "images/gallery/r_ring.png",
-    "images/gallery/n_ring.png",
+    "images/gallery/r_ring2.png",
+    "images/gallery/n_ring2.png",
     "images/gallery/photo4.jpg",
     "images/gallery/photo5.jpg",
     "images/gallery/photo6.jpg"

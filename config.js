@@ -73,15 +73,15 @@ var WEDDING = {
       icon: "✦",                         // any single symbol, shown in gold: ✦ ☀ ❀ ♥ ☾
       title: "Reception",
       date: "2027-03-10",
-      start: "17:00",
+      start: "18:30",
       end: ""                            // leave "" to show "6:30 PM onwards"
     },
     {
       icon: "☀",
       title: "Muhurtham",
       date: "2027-03-11",
-      start: "06:00",
-      end: "07:30"
+      start: "07:30",
+      end: "08:30"
     }
   ],
 

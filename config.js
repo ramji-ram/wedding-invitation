@@ -39,7 +39,7 @@ var WEDDING = {
   /* ---------- Main date (used by the countdown + scratch heart) ---------- */
   timezone: "+05:30",                    // India = +05:30, UK winter = +00:00
   weddingDate: "2027-03-11",
-  weddingTime: "07:00",
+  weddingTime: "07:30",
   countdownTitle: "Until the Muhurtham",
   city: "Chennai",
 
